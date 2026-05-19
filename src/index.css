@@ -1,5 +1,22 @@
 @import "tailwindcss";
+
+:root {
+  --mlb-navy: #0C2340;
+  --mlb-navy-2: #132C4A;
+  --mlb-cream: #F5F1E8;
+  --mlb-red: #BD1F2D;
+  --mlb-white: #FFFFFF;
+  --mlb-silver: #D1D5DB;
+  --mlb-gray: #6B7280;
+  --mlb-ink: #121826;
+  --mlb-border: #1F3A5F;
+  --mlb-cream-soft: rgba(245, 241, 232, 0.2);
+}
+
 body {
   margin: 0;
   min-height: 100vh;
+  background: var(--mlb-cream);
+  color: var(--mlb-ink);
+  font-family: Inter, system-ui, sans-serif;
 }

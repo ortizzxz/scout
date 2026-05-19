@@ -1,48 +1,52 @@
 import { useState } from "react";
-import { User } from 'lucide-react';
+import { User } from "lucide-react";
 
- function Navbar() {
+function Navbar() {
   const [open, setOpen] = useState(false);
   const [userMenu, setUserMenu] = useState(false);
 
   return (
-    <nav className="w-full bg-white border-b shadow-sm">
+    <nav className="fixed left-0 top-0 z-50 w-full border-b border-[var(--mlb-border)] bg-[var(--mlb-navy)]/95 text-[var(--mlb-cream)] shadow-sm backdrop-blur-md">
       
-      <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
-
-        {/* LEFT - LOGO */}
-        <div className="text-xl text-blue-600">
-          SportScout
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
+        
+        {/* BRAND */}
+        <div className="text-xl font-semibold tracking-wide text-[var(--mlb-cream)]">
+          VenezuelaScout
         </div>
 
-        {/* CENTER - NAV LINKS (DESKTOP) */}
-        <div className="flex gap-2">
-        <div className="hidden md:flex items-center gap-6 text-gray-700">
-          <a className="hover:text-blue-600 cursor-pointer">Search</a>
-          <a className="hover:text-blue-600 cursor-pointer">Favorites</a>
-          <a className="hover:text-blue-600 cursor-pointer">Players</a>
-          <a className="hover:text-blue-600 cursor-pointer">Academies</a>
-        </div>
+        {/* DESKTOP NAV */}
+        <div className="flex items-center gap-6">
+          <div className="hidden items-center gap-6 md:flex">
+            <a className="cursor-pointer transition hover:text-[var(--mlb-red)]">
+              Search
+            </a>
+            <a className="cursor-pointer transition hover:text-[var(--mlb-red)]">
+              Favorites
+            </a>
+            <a className="cursor-pointer transition hover:text-[var(--mlb-red)]">
+              Players
+            </a>
+            <a className="cursor-pointer transition hover:text-[var(--mlb-red)]">
+              Academies
+            </a>
+          </div>
 
-        {/* RIGHT - USER + MOBILE BUTTON */}
-        <div className="flex items-center gap-4">
-
-          {/* USER AVATAR */}
+          {/* USER MENU */}
           <div className="relative">
             <button
               onClick={() => setUserMenu(!userMenu)}
-              className="w-9 h-9 rounded-full bg-gray-300 flex items-center justify-center overflow-hidden"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--mlb-cream-soft)] bg-[var(--mlb-navy-2)] text-[var(--mlb-cream)] transition hover:border-[var(--mlb-red)] hover:text-[var(--mlb-red)]"
             >
-              <User />
+              <User size={18} />
             </button>
 
-            {/* DROPDOWN */}
             {userMenu && (
-              <div className="absolute right-0 mt-2 w-40 bg-white border rounded-md shadow-md text-sm">
-                <button className="w-full text-left px-4 py-2 hover:bg-gray-100">
+              <div className="absolute right-0 mt-2 w-40 overflow-hidden rounded-lg border border-[var(--mlb-silver)] bg-white text-sm shadow-lg">
+                <button className="w-full px-4 py-2 text-left text-[var(--mlb-ink)] hover:bg-[var(--mlb-cream)]">
                   Settings
                 </button>
-                <button className="w-full text-left px-4 py-2 hover:bg-gray-100 text-red-500">
+                <button className="w-full px-4 py-2 text-left text-[var(--mlb-red)] hover:bg-[var(--mlb-cream)]">
                   Log out
                 </button>
               </div>
@@ -51,23 +55,21 @@ import { User } from 'lucide-react';
 
           {/* MOBILE MENU BUTTON */}
           <button
-            className="md:hidden text-gray-700 text-2xl"
+            className="text-2xl text-[var(--mlb-cream)] md:hidden"
             onClick={() => setOpen(!open)}
           >
             ☰
           </button>
         </div>
-        </div>
-
       </div>
 
       {/* MOBILE MENU */}
       {open && (
-        <div className="md:hidden px-4 pb-4 space-y-2 text-gray-700 border-t">
-          <a className="block py-1">Search</a>
-          <a className="block py-1">Favorites</a>
-          <a className="block py-1">Players</a>
-          <a className="block py-1">Academies</a>
+        <div className="space-y-2 border-t border-[var(--mlb-border)] px-4 pb-4 text-[var(--mlb-cream)] md:hidden">
+          <a className="block py-1 hover:text-[var(--mlb-red)]">Search</a>
+          <a className="block py-1 hover:text-[var(--mlb-red)]">Favorites</a>
+          <a className="block py-1 hover:text-[var(--mlb-red)]">Players</a>
+          <a className="block py-1 hover:text-[var(--mlb-red)]">Academies</a>
         </div>
       )}
     </nav>
